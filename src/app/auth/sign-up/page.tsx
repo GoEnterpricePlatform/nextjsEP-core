@@ -1,6 +1,6 @@
 "use client";
 
-import { signUpThunk } from "@/features/auth/redux/thunks/sign_up";
+import { signUpThunk } from "@/modules/identity/auth/redux/thunks/sign_up";
 import { useAppDispatch, useAppSelector } from "@/shared/redux/hooks";
 import { Eye, EyeOff, Loader2, Camera } from "lucide-react";
 import Image from "next/image";

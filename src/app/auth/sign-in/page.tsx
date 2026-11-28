@@ -1,6 +1,6 @@
 "use client"
 import { useEffect, useState } from "react";
-import { signInThunk } from "@/features/auth/redux/thunks/sign_in";
+import { signInThunk } from "@/modules/identity/auth/redux/thunks/sign_in";
 import { useAppDispatch, useAppSelector } from "@/shared/redux/hooks";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";

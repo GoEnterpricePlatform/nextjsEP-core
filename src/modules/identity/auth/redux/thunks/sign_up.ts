@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { signUp } from "../../api/sign_up";
 import { Auth } from "../../domain/domain";
-import { uploadImage } from "@/features/user/api/upload_image";
+import { uploadImage } from "@/modules/identity/user/api/upload_image";
 
 interface SignUpParams {
   email: string;

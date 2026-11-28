@@ -2,10 +2,10 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { verifyEmailThunk } from "@/features/auth/redux/thunks/verify_email";
+import { verifyEmailThunk } from "@/modules/identity/auth/redux/thunks/verify_email";
 import { useAppDispatch, useAppSelector } from "@/shared/redux/hooks";
 import { Loader2 } from "lucide-react";
-import { resendVerifyEmailThunk } from "@/features/auth/redux/thunks/resend_verify_email";
+import { resendVerifyEmailThunk } from "@/modules/identity/auth/redux/thunks/resend_verify_email";
 
 function VerifyEmailPage() {
   const { status, isLoading, isInitializing, isResending, error, auth } = useAppSelector(

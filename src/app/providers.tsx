@@ -1,6 +1,6 @@
 "use client";
 
-import { initializeThunk } from "@/features/auth/redux/thunks/initialize";
+import { initializeThunk } from "@/modules/identity/auth/redux/thunks/initialize";
 import { setStore } from "@/shared/api/axios_client";
 import { store } from "@/shared/redux/store";
 import { useLayoutEffect } from "react";

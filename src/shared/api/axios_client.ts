@@ -1,9 +1,9 @@
 import axios from "axios";
 import { store } from "../redux/store";
-import { setNewSession } from "@/features/auth/redux/slice";
-import { signOutThunk } from "@/features/auth/redux/thunks/sign_out";
-import { refreshToken } from "@/features/auth/api/refresh_token";
-import { decodeAccessToken } from "@/features/auth/utils/decode_access_token";
+import { setNewSession } from "@/modules/identity/auth/redux/slice";
+import { signOutThunk } from "@/modules/identity/auth/redux/thunks/sign_out";
+import { refreshToken } from "@/modules/identity/auth/api/refresh_token";
+import { decodeAccessToken } from "@/modules/identity/auth/utils/decode_access_token";
 
 // A reference to the store
 let storeRef: typeof store | null = null;

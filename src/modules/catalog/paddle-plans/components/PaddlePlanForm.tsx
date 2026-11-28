@@ -6,11 +6,11 @@ import { useRouter } from "next/navigation";
 
 import { useAppDispatch, useAppSelector } from "@/shared/redux/hooks";
 
-import { getVariationsWithOptionsThunk } from "@/features/catalog/variations/redux/thunks/variations/get_varitions_with_options";
-import { CreatePaddlePlanItem, CreatePaddlePlanRequest, UpdatePaddlePlanRequest } from "@/features/catalog/paddle-plans/domain/domain";
-import { createPaddlePlanThunk } from "@/features/catalog/paddle-plans/redux/thunks/create";
-import { getPaddlePlanThunk } from "@/features/catalog/paddle-plans/redux/thunks/get";
-import { updatePaddlePlanThunk } from "@/features/catalog/paddle-plans/redux/thunks/update";
+import { getVariationsWithOptionsThunk } from "@/modules/catalog/variations/redux/thunks/variations/get_varitions_with_options";
+import { CreatePaddlePlanItem, CreatePaddlePlanRequest, UpdatePaddlePlanRequest } from "@/modules/catalog/paddle-plans/domain/domain";
+import { createPaddlePlanThunk } from "@/modules/catalog/paddle-plans/redux/thunks/create";
+import { getPaddlePlanThunk } from "@/modules/catalog/paddle-plans/redux/thunks/get";
+import { updatePaddlePlanThunk } from "@/modules/catalog/paddle-plans/redux/thunks/update";
 
 
 interface SelectedVariation {
