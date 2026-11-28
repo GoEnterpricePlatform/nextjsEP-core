@@ -1,7 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
-import authReducer from "@/features/auth/redux/slice";
-import variationsReducer from "@/features/catalog/variations/redux/slice";
-import paddlePlansReducer from "@/features/catalog/paddle-plans/redux/slice";
+import authReducer from "@/modules/identity/auth/redux/slice";
+import variationsReducer from "@/modules/catalog/variations/redux/slice";
+import paddlePlansReducer from "@/modules/catalog/paddle-plans/redux/slice";
 
 export const store = configureStore({
   reducer: {

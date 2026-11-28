@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAppDispatch, useAppSelector } from "@/shared/redux/hooks";
-import { listPaddlePlansThunk } from "@/features/catalog/paddle-plans/redux/thunks/list";
-import { deletePaddlePlanThunk } from "@/features/catalog/paddle-plans/redux/thunks/delete";
+import { listPaddlePlansThunk } from "@/modules/catalog/paddle-plans/redux/thunks/list";
+import { deletePaddlePlanThunk } from "@/modules/catalog/paddle-plans/redux/thunks/delete";
 
 function formatDate(value: string | null): string {
   if (!value) return "—";

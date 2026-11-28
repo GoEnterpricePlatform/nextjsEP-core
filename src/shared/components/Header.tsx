@@ -3,7 +3,7 @@
 import { useAppDispatch, useAppSelector } from "@/shared/redux/hooks";
 import { UserAvatar } from "./UserAvatar";
 import CustomButton from "./CustomButton";
-import { signOutThunk } from "@/features/auth/redux/thunks/sign_out";
+import { signOutThunk } from "@/modules/identity/auth/redux/thunks/sign_out";
 
 export default function Header() {
   const { auth } = useAppSelector((state) => state.authReducer);

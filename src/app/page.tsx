@@ -5,12 +5,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Script from "next/script";
 import { Suspense, useEffect, useState } from "react";
 
-import { createPaddleTransaction } from "@/features/catalog/paddle-plans/api/checkout";
-import { listPaddlePlansThunk } from "@/features/catalog/paddle-plans/redux/thunks/list";
+import { createPaddleTransaction } from "@/modules/catalog/paddle-plans/api/checkout";
+import { listPaddlePlansThunk } from "@/modules/catalog/paddle-plans/redux/thunks/list";
 import type {
   PaddlePlanItem,
   PaddlePlanListItem,
-} from "@/features/catalog/paddle-plans/domain/domain";
+} from "@/modules/catalog/paddle-plans/domain/domain";
 import CustomButton from "@/shared/components/CustomButton";
 import { UserAvatar } from "@/shared/components/UserAvatar";
 import { useAppDispatch, useAppSelector } from "@/shared/redux/hooks";

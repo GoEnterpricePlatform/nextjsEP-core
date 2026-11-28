@@ -1,6 +1,6 @@
 "use client";
 
-import { signOutThunk } from "@/features/auth/redux/thunks/sign_out";
+import { signOutThunk } from "@/modules/identity/auth/redux/thunks/sign_out";
 import CustomButton from "@/shared/components/CustomButton";
 import { UserAvatar } from "@/shared/components/UserAvatar";
 import { useAppDispatch, useAppSelector } from "@/shared/redux/hooks";

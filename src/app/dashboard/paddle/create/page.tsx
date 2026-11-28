@@ -1,4 +1,4 @@
-import PaddlePlanForm from "@/features/catalog/paddle-plans/components/PaddlePlanForm";
+import PaddlePlanForm from "@/modules/catalog/paddle-plans/components/PaddlePlanForm";
 
 export default function PaddlePlanCreatePage() {
   return <PaddlePlanForm />;

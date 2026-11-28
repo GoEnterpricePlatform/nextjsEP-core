@@ -7,16 +7,16 @@ import { useAppDispatch, useAppSelector } from "@/shared/redux/hooks";
 import {
   Variation,
   VariationOption,
-} from "@/features/catalog/variations/domain/domain";
+} from "@/modules/catalog/variations/domain/domain";
 
-import { getVariationsWithOptionsThunk } from "@/features/catalog/variations/redux/thunks/variations/get_varitions_with_options";
-import { CreateVariationRequest, CreateVarOptionRequest, UpdateVariationRequest, UpdateVarOptionRequest } from "@/features/catalog/variations/api/request";
-import { updateVariationThunk } from "@/features/catalog/variations/redux/thunks/variations/update";
-import { createVariationThunk } from "@/features/catalog/variations/redux/thunks/variations/create";
-import { deleteVariationThunk } from "@/features/catalog/variations/redux/thunks/variations/delete";
-import { updateVarOptionThunk } from "@/features/catalog/variations/redux/thunks/var_option.ts/update";
-import { createVarOptionThunk } from "@/features/catalog/variations/redux/thunks/var_option.ts/create";
-import { deleteVarOptionThunk } from "@/features/catalog/variations/redux/thunks/var_option.ts/delete";
+import { getVariationsWithOptionsThunk } from "@/modules/catalog/variations/redux/thunks/variations/get_varitions_with_options";
+import { CreateVariationRequest, CreateVarOptionRequest, UpdateVariationRequest, UpdateVarOptionRequest } from "@/modules/catalog/variations/api/request";
+import { updateVariationThunk } from "@/modules/catalog/variations/redux/thunks/variations/update";
+import { createVariationThunk } from "@/modules/catalog/variations/redux/thunks/variations/create";
+import { deleteVariationThunk } from "@/modules/catalog/variations/redux/thunks/variations/delete";
+import { updateVarOptionThunk } from "@/modules/catalog/variations/redux/thunks/var_option.ts/update";
+import { createVarOptionThunk } from "@/modules/catalog/variations/redux/thunks/var_option.ts/create";
+import { deleteVarOptionThunk } from "@/modules/catalog/variations/redux/thunks/var_option.ts/delete";
 
 function CatalogPage() {
   const dispatch = useAppDispatch();

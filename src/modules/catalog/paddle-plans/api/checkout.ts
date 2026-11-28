@@ -4,7 +4,7 @@ import { throwApiError } from "./error";
 
 export async function createPaddleTransaction(planId: string, itemId: string): Promise<PaddleTransaction> {
   try {
-    const response = await api.post<PaddleTransaction>("/paddle/checkout", {
+    const response = await api.post<PaddleTransaction>("/billing/paddle/checkout", {
       plan_id: planId,
       item_id: itemId,
     });
@@ -17,7 +17,7 @@ export async function createPaddleTransaction(planId: string, itemId: string): P
 export async function getPaddleTransaction(paddleTransactionId: string): Promise<PaddleTransaction> {
   try {
     const response = await api.get<PaddleTransaction>(
-      `/paddle/transactions/${encodeURIComponent(paddleTransactionId)}`,
+      `/billing/paddle/transactions/${encodeURIComponent(paddleTransactionId)}`,
     );
     return response.data;
   } catch (error) {
