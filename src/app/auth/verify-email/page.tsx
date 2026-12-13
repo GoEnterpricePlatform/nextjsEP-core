@@ -6,6 +6,7 @@ import { verifyEmailThunk } from "@/modules/identity/auth/redux/thunks/verify_em
 import { useAppDispatch, useAppSelector } from "@/shared/redux/hooks";
 import { Loader2 } from "lucide-react";
 import { resendVerifyEmailThunk } from "@/modules/identity/auth/redux/thunks/resend_verify_email";
+import { getPostLoginPath } from "@/modules/identity/auth/utils/get_post_login_path";
 
 function VerifyEmailPage() {
   const { status, isLoading, isInitializing, isResending, error, auth } = useAppSelector(
@@ -21,10 +22,7 @@ function VerifyEmailPage() {
   useEffect(() => {
     if (status === "signIn" && !isLoading && !error) {
       const requestedNext = new URLSearchParams(window.location.search).get("next");
-      const safeNext = requestedNext && requestedNext.startsWith("/") && !requestedNext.startsWith("//") && !requestedNext.startsWith("/\\") && !requestedNext.includes("\\")
-        ? requestedNext
-        : "/home";
-      router.push(safeNext);
+      router.replace(getPostLoginPath(auth?.session.jwtPayload.role, requestedNext));
     } else if (!auth && !isInitializing) {
       router.replace("/auth/sign-in");
     }

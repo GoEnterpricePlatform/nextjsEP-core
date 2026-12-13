@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { useEffect, useState } from "react";
 
-import { getPaddleTransaction } from "@/features/catalog/paddle-plans/api/checkout";
+import { getPaddleTransaction } from "@/modules/catalog/paddle-plans/api/checkout";
 
 type PaymentStatus = "loading" | "pending" | "completed" | "canceled" | "past_due" | "error";
 

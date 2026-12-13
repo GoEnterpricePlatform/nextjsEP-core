@@ -1,4 +1,4 @@
-import { User } from "@/features/user/domain/domain";
+import { User } from "@/modules/identity/user/domain/domain";
 
 export interface Auth {
   session: Session;

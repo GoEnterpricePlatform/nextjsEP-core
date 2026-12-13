@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import PaddlePlanForm from "@/features/catalog/paddle-plans/components/PaddlePlanForm";
+import PaddlePlanForm from "@/modules/catalog/paddle-plans/components/PaddlePlanForm";
 
 export default function PaddlePlanEditPage() {
   const { id } = useParams<{ id: string }>();

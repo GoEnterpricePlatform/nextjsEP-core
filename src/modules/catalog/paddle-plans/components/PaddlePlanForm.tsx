@@ -518,7 +518,7 @@ export default function PaddlePlanForm({ editId }: { editId?: string }) {
     const result = await dispatch(createPaddlePlanThunk(payload));
 
     if (createPaddlePlanThunk.fulfilled.match(result)) {
-      router.push("/dashboard/paddle");
+      router.push("/goep-admin/modules/catalog/paddle");
     }
   };
 
@@ -587,7 +587,7 @@ export default function PaddlePlanForm({ editId }: { editId?: string }) {
         {/* HEADER */}
 
         <div className="mb-6">
-          <Link href="/dashboard/paddle" className="mb-3 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-black"><span className="text-lg">‹</span> Paddle plans</Link>
+          <Link href="/goep-admin/modules/catalog/paddle" className="mb-3 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-black"><span className="text-lg">‹</span> Paddle plans</Link>
 
           <h1 className="text-2xl font-semibold">{editId ? "Update plan" : "Create plan"}</h1>
 
@@ -1042,7 +1042,7 @@ export default function PaddlePlanForm({ editId }: { editId?: string }) {
           {/* ACTIONS */}
 
           <div className="flex justify-end gap-3 pb-6">
-            <Link href="/dashboard/paddle" className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50">Cancel</Link>
+            <Link href="/goep-admin/modules/catalog/paddle" className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50">Cancel</Link>
 
             <button
               type="button"

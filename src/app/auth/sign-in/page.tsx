@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { signInThunk } from "@/modules/identity/auth/redux/thunks/sign_in";
 import { useAppDispatch, useAppSelector } from "@/shared/redux/hooks";
+import { getPostLoginPath } from "@/modules/identity/auth/utils/get_post_login_path";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -17,10 +18,10 @@ function SignInPage() {
   const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
-    if (status == "signIn" && !isLoading && !error) {
-      router.push(getSafeNextPath());
-    } else if (status == "needsVerification" && !isLoading && !error) {
-      const next = getSafeNextPath();
+    if (status === "signIn" && !isLoading && !error) {
+      router.replace(getPostLoginPath(auth?.session.jwtPayload.role, getRequestedNextPath()));
+    } else if (status === "needsVerification" && !isLoading && !error) {
+      const next = getRequestedNextPath() ?? "/home";
       router.push(next === "/home" ? "/auth/verify-email" : `/auth/verify-email?next=${encodeURIComponent(next)}`);
     }
     
@@ -105,11 +106,11 @@ function SignInPage() {
   );
 }
 
-function getSafeNextPath() {
+function getRequestedNextPath(): string | null {
   const requestedNext = new URLSearchParams(window.location.search).get("next");
   return requestedNext && requestedNext.startsWith("/") && !requestedNext.startsWith("//") && !requestedNext.startsWith("/\\") && !requestedNext.includes("\\")
     ? requestedNext
-    : "/home";
+    : null;
 }
 
 export default SignInPage;
