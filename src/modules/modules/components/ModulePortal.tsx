@@ -145,7 +145,7 @@ function ModuleAccountHeader() {
       </div>
 
       {isLanguageOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setIsLanguageOpen(false); }}>
+        <div className="fixed inset-0 flex items-center justify-center bg-black/40 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setIsLanguageOpen(false); }}>
           <section role="dialog" aria-modal="true" aria-labelledby="module-language-title" className="w-full max-w-md rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-xl">
             <h2 id="module-language-title" className="text-xl font-semibold tracking-tight">{text.choose}</h2>
             <p className="mt-2 text-sm leading-6 text-zinc-600">{text.description}</p>
