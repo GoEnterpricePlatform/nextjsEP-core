@@ -49,7 +49,7 @@ export default function PaddlePlansPage() {
           </p>
         </div>
         <Link
-          href="/dashboard/paddle/create"
+          href="/goep-admin/modules/catalog/paddle/create"
           className="rounded-md bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800"
         >
           Create plan
@@ -100,7 +100,7 @@ export default function PaddlePlansPage() {
                   <tr key={plan.id} className="hover:bg-gray-50">
                     <td className="px-5 py-4">
                       <Link
-                        href={`/dashboard/paddle/${plan.id}`}
+                        href={`/goep-admin/modules/catalog/paddle/${plan.id}`}
                         className="font-medium hover:underline"
                       >
                         {plan.name || "Untitled plan"}
@@ -126,7 +126,7 @@ export default function PaddlePlansPage() {
                     <td className="px-5 py-4 text-right">
                       <div className="flex justify-end gap-2">
                         <Link
-                          href={`/dashboard/paddle/${plan.id}`}
+                          href={`/goep-admin/modules/catalog/paddle/${plan.id}`}
                           className="inline-block rounded-md border border-gray-300 px-3 py-1.5 font-medium hover:bg-gray-100"
                         >
                           Update

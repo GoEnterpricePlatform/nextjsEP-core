@@ -54,8 +54,8 @@ export default function HomePage() {
           <span className="text-sm opacity-90">{auth!.user.email}</span>
 
           <CustomButton
-            onClick={() => router.push("/dashboard")}
-            text="Go to Dashboard"
+            onClick={() => router.push("/goep-admin/modules")}
+            text="Go to Admin panel"
           />
 
           {/* Sign Out (always visible) */}
