@@ -17,6 +17,7 @@ const moduleNavigation: Record<string, ModuleLink[]> = {
   ],
   identity: [
     { label: "General", href: "/goep-admin/modules/identity" },
+    { label: "Users", href: "/goep-admin/modules/identity/users" },
     { label: "Roles and permissions", href: "/goep-admin/modules/identity/roles-and-permissions" },
   ],
   billing: [
@@ -42,15 +43,17 @@ export function ModuleDashboardShell({
   const { locale } = useModuleLocale();
   const links = moduleNavigation[moduleName] ?? [];
   const localizedLabel: Record<string, string> = locale === "es"
-    ? { Variations: "Variaciones", "Paddle plans": "Planes de Paddle", General: "General", "Roles and permissions": "Roles y permisos", Overview: "Resumen", "Example group": "Grupo de ejemplo", "Example child": "Elemento de ejemplo" }
+    ? { Variations: "Variaciones", "Paddle plans": "Planes de Paddle", General: "General", Users: "Usuarios", "Roles and permissions": "Roles y permisos", Overview: "Resumen", "Example group": "Grupo de ejemplo", "Example child": "Elemento de ejemplo" }
     : {};
+  const moduleTitle = locale === "es" && moduleName === "identity"
+    ? "Identidad"
+    : moduleName.replaceAll("-", " ");
 
   return (
     <div className="min-h-screen w-full">
-      <ModuleTopBar />
+      <ModuleTopBar title={moduleTitle} />
       <div className="flex min-h-[calc(100dvh-4rem)] w-full flex-col md:flex-row">
         <aside className="w-full border-b border-zinc-200 bg-white px-4 py-6 md:w-64 md:shrink-0 md:border-b-0 md:border-r">
-          <h2 className="mb-3 px-3 text-lg font-semibold capitalize text-black">{moduleName.replaceAll("-", " ")}</h2>
           <nav aria-label={`${moduleName} module navigation`} className="flex flex-col gap-1">
             {links.map((link) => {
               const active = pathname === link.href || (link.matchChildren === true && pathname.startsWith(`${link.href}/`));
@@ -78,14 +81,14 @@ export function ModuleSimpleShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function ModuleTopBar() {
+function ModuleTopBar({ title = "Dashboard" }: { title?: string }) {
   return (
     <header className="grid h-16 grid-cols-[16rem_minmax(0,1fr)] border-b border-zinc-200">
       <div className="flex items-center border-r border-zinc-200 px-6">
         <Link href="/goep-admin/modules" className="text-lg font-bold tracking-tight text-black">GoEP</Link>
       </div>
       <div className="flex items-center px-6 lg:px-8">
-        <h1 className="text-lg font-semibold text-zinc-900">Dashboard</h1>
+        <h1 className="text-lg font-semibold capitalize text-zinc-900">{title}</h1>
       </div>
     </header>
   );
