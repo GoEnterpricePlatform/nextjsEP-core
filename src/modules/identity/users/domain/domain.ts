@@ -26,7 +26,7 @@ export interface IdentityUsersPage {
   role_id: string;
   status: IdentityUserStatus;
   can_change_active: boolean;
-  can_manage_roles: boolean;
+  can_assign_roles: boolean;
 }
 
 export interface IdentityUsersQuery {
