@@ -1,7 +1,7 @@
 const ADMIN_HOME = "/goep-admin/modules";
 const CUSTOMER_HOME = "/home";
 
-function isSafeLocalPath(path: string | null): path is string {
+function isSafeLocalPath(path: string | null | undefined): path is string {
   return Boolean(
     path &&
       path.startsWith("/") &&

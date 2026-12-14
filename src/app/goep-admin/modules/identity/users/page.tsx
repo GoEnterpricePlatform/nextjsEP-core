@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { ChevronDown } from "lucide-react";
 import { useModuleLocale } from "@/modules/modules/components/ModulePortal";
+import { ActionMenu } from "@/shared/components/ActionMenu";
 import { IdentityAdminUser, IdentityUserStatus, IdentityUsersQuery } from "@/modules/identity/users/domain/domain";
 import { listIdentityUsersThunk } from "@/modules/identity/users/redux/thunks/list";
 import { setIdentityUserActiveThunk } from "@/modules/identity/users/redux/thunks/set_active";
@@ -55,11 +56,11 @@ export default function IdentityUsersPageView() {
   const text = locale === "es"
     ? {
         title: "Usuarios", description: "Busca cuentas, revisa su acceso y administra sus roles.",
-        search: "Buscar", email: "Correo electrónico", role: "Rol", allRoles: "Todos los roles", status: "Estado", allStatuses: "Todos los estados", active: "Activo", inactive: "Inactivo", filter: "Filtrar", clear: "Limpiar", count: "usuarios", page: "Página", of: "de", created: "Creado", access: "Acceso", actions: "Acciones", noRole: "Sin rol", noUsers: "No hay usuarios que coincidan", noUsersHelp: "Prueba otra búsqueda o cambia los filtros.", previous: "Anterior", next: "Siguiente", activate: "Activar", deactivate: "Desactivar", confirmActivate: "¿Quieres activar esta cuenta?", confirmDeactivate: "¿Quieres desactivar esta cuenta?", currentUser: "Tu cuenta", noPermission: "Sin permiso", assignRoles: "Asignar roles", saveRoles: "Guardar roles", cancel: "Cancelar", rolesHelp: "Selecciona los roles que tendrá esta cuenta.", noRoles: "No hay roles disponibles.", rolesSaved: "Los roles se guardaron correctamente.", loading: "Cargando usuarios...", filtering: "Filtrando…", saving: "Guardando…", updating: "Actualizando…", table: "Lista de usuarios", verified: "Correo verificado", notVerified: "Correo sin verificar",
+        search: "Buscar", email: "Correo electrónico", role: "Rol", allRoles: "Todos los roles", status: "Estado", allStatuses: "Todos los estados", active: "Activo", inactive: "Inactivo", filter: "Filtrar", clear: "Limpiar", count: "usuarios", page: "Página", of: "de", created: "Creado", access: "Acceso", actions: "Acciones", moreActions: "Más acciones para", noRole: "Sin rol", noUsers: "No hay usuarios que coincidan", noUsersHelp: "Prueba otra búsqueda o cambia los filtros.", previous: "Anterior", next: "Siguiente", activate: "Activar", deactivate: "Desactivar", confirmActivate: "¿Quieres activar esta cuenta?", confirmDeactivate: "¿Quieres desactivar esta cuenta?", currentUser: "Tu cuenta", noPermission: "Sin permiso", assignRoles: "Asignar roles", saveRoles: "Guardar roles", cancel: "Cancelar", rolesHelp: "Selecciona los roles que tendrá esta cuenta.", noRoles: "No hay roles disponibles.", rolesSaved: "Los roles se guardaron correctamente.", loading: "Cargando usuarios...", filtering: "Filtrando…", saving: "Guardando…", updating: "Actualizando…", table: "Lista de usuarios", verified: "Correo verificado", notVerified: "Correo sin verificar",
       }
     : {
         title: "Users", description: "Search accounts, review their access, and manage their roles.",
-        search: "Search", email: "Email", role: "Role", allRoles: "All roles", status: "Status", allStatuses: "All statuses", active: "Active", inactive: "Inactive", filter: "Filter", clear: "Clear", count: "users", page: "Page", of: "of", created: "Created", access: "Access", actions: "Actions", noRole: "No role", noUsers: "No matching users", noUsersHelp: "Try another search or adjust the filters.", previous: "Previous", next: "Next", activate: "Activate", deactivate: "Deactivate", confirmActivate: "Activate this account?", confirmDeactivate: "Deactivate this account?", currentUser: "Your account", noPermission: "No permission", assignRoles: "Assign roles", saveRoles: "Save roles", cancel: "Cancel", rolesHelp: "Select the roles this account should have.", noRoles: "No roles are available.", rolesSaved: "Roles were saved successfully.", loading: "Loading users...", filtering: "Filtering…", saving: "Saving…", updating: "Updating…", table: "User list", verified: "Email verified", notVerified: "Email not verified",
+        search: "Search", email: "Email", role: "Role", allRoles: "All roles", status: "Status", allStatuses: "All statuses", active: "Active", inactive: "Inactive", filter: "Filter", clear: "Clear", count: "users", page: "Page", of: "of", created: "Created", access: "Access", actions: "Actions", moreActions: "More actions for", noRole: "No role", noUsers: "No matching users", noUsersHelp: "Try another search or adjust the filters.", previous: "Previous", next: "Next", activate: "Activate", deactivate: "Deactivate", confirmActivate: "Activate this account?", confirmDeactivate: "Deactivate this account?", currentUser: "Your account", noPermission: "No permission", assignRoles: "Assign roles", saveRoles: "Save roles", cancel: "Cancel", rolesHelp: "Select the roles this account should have.", noRoles: "No roles are available.", rolesSaved: "Roles were saved successfully.", loading: "Loading users...", filtering: "Filtering…", saving: "Saving…", updating: "Updating…", table: "User list", verified: "Email verified", notVerified: "Email not verified",
       };
 
   const applyFilters = (event: FormEvent<HTMLFormElement>) => {
@@ -177,13 +178,13 @@ export default function IdentityUsersPageView() {
                   <th scope="col" className="px-4 py-3">{text.status}</th>
                   <th scope="col" className="px-4 py-3">{text.created}</th>
                   <th scope="col" className="px-4 py-3">{text.access}</th>
-                  {(data.can_change_active || data.can_manage_roles) && <th scope="col" className="px-4 py-3 text-right">{text.actions}</th>}
+                  {data.can_assign_roles && <th scope="col" className="px-4 py-3 text-right">{text.actions}</th>}
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-100">
                 {data.users.map((user) => (
                   <tr key={user.id} className="text-zinc-700">
-                    <th scope="row" className="max-w-[22rem] break-all px-4 py-4 font-medium text-zinc-900">
+                    <th scope="row" className="max-w-88 break-all px-4 py-4 font-medium text-zinc-900">
                       <span>{user.email}</span>
                       <span className="sr-only">{user.email_verified ? text.verified : text.notVerified}</span>
                     </th>
@@ -199,7 +200,7 @@ export default function IdentityUsersPageView() {
                         </button>
                       ) : <span className="text-xs text-zinc-400">{user.is_current_user ? text.currentUser : text.noPermission}</span>}
                     </td>
-                    {data.can_manage_roles && <td className="whitespace-nowrap px-4 py-4 text-right">{user.is_current_user ? <span className="text-xs text-zinc-400">{text.currentUser}</span> : <button type="button" onClick={() => openRoleDialog(user)} className="min-h-10 rounded-lg border border-zinc-300 px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">{text.assignRoles}</button>}</td>}
+                    {data.can_assign_roles && <td className="whitespace-nowrap px-4 py-4 text-right">{user.is_current_user ? <span className="text-xs text-zinc-400">{text.currentUser}</span> : <ActionMenu label={`${text.moreActions} ${user.email}`} disabled={isAssigningRoles} items={[{ label: text.assignRoles, onSelect: () => openRoleDialog(user), disabled: isAssigningRoles }]} />}</td>}
                   </tr>
                 ))}
               </tbody>
@@ -225,7 +226,7 @@ export default function IdentityUsersPageView() {
                     {data.roles.map((role) => (
                       <label key={role.id} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-zinc-200 px-3 py-2.5 text-sm text-zinc-800 hover:bg-zinc-50 has-checked:border-zinc-500">
                         <input type="checkbox" checked={selectedRoleIds.includes(role.id)} onChange={(event) => setSelectedRoleIds((current) => event.target.checked ? [...current, role.id] : current.filter((id) => id !== role.id))} className="size-4 rounded border-zinc-400 accent-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" />
-                        <span className="min-w-0 break-words font-medium">{role.name}</span>
+                        <span className="min-w-0 wrap-break-word font-medium">{role.name}</span>
                       </label>
                     ))}
                   </div>
